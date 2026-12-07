@@ -1,0 +1,7 @@
+@import './dL3z8d8EoM79zNkdwdNf2i.prototype/index.css';
+
+html { color-scheme: dark; scroll-padding-top: 5rem; }
+body { margin: 0; min-width: 320px; }
+#root { min-height: 100svh; }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled) { cursor: pointer; }
