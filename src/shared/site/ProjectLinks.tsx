@@ -29,7 +29,7 @@ export function ProjectLinks({ links, name, className = '' }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${link.label} — ${name}`}
-          className="inline-flex min-h-10 max-w-full items-center gap-2 rounded-lg border border-line-strong px-3 py-2 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-line-strong px-3 py-2 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
         >
           {link.github ? <Github className="size-4 shrink-0" /> : <Globe className="size-4 shrink-0" aria-hidden />}
           <span>{link.label}</span>

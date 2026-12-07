@@ -49,7 +49,7 @@ export default function Projects(props: Props) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(c)}
-                className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap transition-colors duration-150 ${
+                className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap transition-colors duration-150 ${
                   active ? 'border-fg bg-fg text-ink' : 'border-line-strong text-fg-muted hover:border-fg-subtle hover:text-fg'
                 }`}
               >
@@ -96,7 +96,7 @@ export default function Projects(props: Props) {
                     }}
                     className="group flex flex-1 flex-col"
                   >
-                    <span className="flex items-baseline justify-between gap-4">
+                    <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <span className="font-display text-lg font-semibold tracking-tight transition-colors duration-150 group-hover:text-accent">
                         {p.name}
                       </span>

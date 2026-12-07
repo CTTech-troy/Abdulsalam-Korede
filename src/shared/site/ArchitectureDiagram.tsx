@@ -1,5 +1,3 @@
-import React from 'react'
-
 import type { Layer } from '../data/projects'
 
 type Props = { layers: Layer[]; compact?: boolean }
@@ -11,22 +9,15 @@ type Props = { layers: Layer[]; compact?: boolean }
 export function ArchitectureDiagram({ layers, compact }: Props) {
   if (compact) {
     return (
-      <figure aria-label="Architecture overview" className="flex min-w-0 flex-col items-stretch gap-1.5 sm:flex-row">
-        {layers.map((l, i) => (
-          <React.Fragment key={l.name}>
-            <div className="min-w-0 flex-1 rounded-md border border-line-strong bg-ink px-2.5 py-3">
-              <p className="text-[11px] leading-snug font-medium text-pretty break-words text-fg">{l.name}</p>
-              <p className="mt-1 font-mono text-[10px] leading-snug break-words text-fg-subtle">{l.tech}</p>
-            </div>
-            {i < layers.length - 1 && (
-              <span aria-hidden className="flex shrink-0 rotate-90 items-center self-center text-fg-subtle sm:rotate-0 sm:self-auto">
-                <svg width="10" height="10" viewBox="0 0 10 10">
-                  <path d="M1 5h7M5.5 2.5 8 5 5.5 7.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-                </svg>
-              </span>
-            )}
-          </React.Fragment>
-        ))}
+      <figure aria-label="Architecture overview" className="min-w-0">
+        <ol className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+          {layers.map((l) => (
+            <li key={l.name} className="min-w-0 rounded-md border border-line-strong bg-ink px-3 py-3">
+              <p className="text-sm leading-snug font-medium text-pretty text-fg">{l.name}</p>
+              <p className="mt-1 font-mono text-xs leading-relaxed text-fg-subtle">{l.tech}</p>
+            </li>
+          ))}
+        </ol>
       </figure>
     )
   }

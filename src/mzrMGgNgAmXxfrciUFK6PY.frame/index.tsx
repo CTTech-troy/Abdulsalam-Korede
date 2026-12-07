@@ -130,7 +130,7 @@ export default function Contact(props: Props) {
                     {enquiryTypes.map((t) => (
                       <label
                         key={t}
-                        className={`inline-flex h-9 cursor-pointer items-center rounded-full border px-4 text-sm whitespace-nowrap transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${
+                        className={`inline-flex min-h-11 max-w-full cursor-pointer items-center rounded-full border px-4 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${
                           form.enquiry === t ? 'border-fg bg-fg text-ink' : 'border-line-strong text-fg-muted hover:text-fg'
                         }`}
                       >
@@ -212,7 +212,7 @@ function aria(id: string, errors: Record<string, string>) {
 }
 
 function inputClass(error?: string) {
-  return `block h-11 w-full rounded-lg border bg-ink px-3.5 text-sm text-fg placeholder:text-fg-subtle transition-colors duration-150 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent ${
+  return `block h-11 w-full rounded-lg border bg-ink px-3.5 text-base text-fg placeholder:text-fg-subtle transition-colors duration-150 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent ${
     error ? 'border-[#e5796b]' : 'border-line-strong hover:border-fg-subtle'
   }`
 }

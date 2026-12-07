@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
@@ -27,7 +27,29 @@ const navItems: { page: Page; label: string }[] = [
 
 export function SiteShell({ current, onNavigate, title, description, path, structuredData, children }: Props) {
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const reduce = useReducedMotion()
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false)
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuButton.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [open])
 
   useEffect(() => {
     applyPageMeta({ title, description, path: path ?? pagePaths[current], structuredData })
@@ -42,17 +64,17 @@ export function SiteShell({ current, onNavigate, title, description, path, struc
   const isActive = (p: Page) => current === p || (p === 'projects' && current === 'case-study')
 
   return (
-    <div className="min-h-full bg-ink font-sans text-fg">
+    <div className="site-shell flex min-h-dvh min-w-0 flex-col bg-ink font-sans text-fg">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-ink"
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-          <a href="/" onClick={go('home')} className="flex items-baseline gap-2 whitespace-nowrap">
-            <span className="font-display text-base font-semibold tracking-tight">Abdulsalam Korede</span>
+      <header className="site-header sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
+          <a href="/" onClick={go('home')} className="flex min-h-11 min-w-0 items-center gap-2 whitespace-nowrap">
+            <span className="truncate font-display text-base font-semibold tracking-tight">Abdulsalam Korede</span>
             <span className="hidden text-sm text-fg-subtle xl:inline">Senior Software Engineer</span>
           </a>
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -62,7 +84,7 @@ export function SiteShell({ current, onNavigate, title, description, path, struc
                 href={pagePaths[item.page]}
                 onClick={go(item.page)}
                 aria-current={isActive(item.page) ? 'page' : undefined}
-                className={`rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors duration-150 ${
+                className={`inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors duration-150 ${
                   isActive(item.page) ? 'text-fg' : 'text-fg-muted hover:text-fg'
                 }`}
               >
@@ -73,14 +95,15 @@ export function SiteShell({ current, onNavigate, title, description, path, struc
               href="/contact"
               onClick={go('contact')}
               aria-current={current === 'contact' ? 'page' : undefined}
-              className="ml-3 inline-flex h-9 items-center rounded-lg border border-line-strong px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 hover:border-accent hover:text-accent"
+              className="ml-3 inline-flex min-h-11 items-center rounded-lg border border-line-strong px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 hover:border-accent hover:text-accent"
             >
               Contact
             </a>
           </nav>
           <button
+            ref={menuButton}
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-md text-fg-muted hover:text-fg lg:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-fg-muted hover:text-fg lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -98,7 +121,7 @@ export function SiteShell({ current, onNavigate, title, description, path, struc
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-              className="border-t border-line px-5 py-3 lg:hidden"
+              className="mobile-navigation border-t border-line px-5 py-3 lg:hidden"
             >
               {[...navItems, { page: 'contact' as Page, label: 'Contact' }].map((item) => (
                 <a
@@ -116,9 +139,9 @@ export function SiteShell({ current, onNavigate, title, description, path, struc
         </AnimatePresence>
       </header>
 
-      <main id="main">{children}</main>
+      <main id="main" className="min-w-0 flex-1">{children}</main>
 
-      <footer className="border-t border-line">
+      <footer className="site-footer border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="font-display text-base font-semibold">Abdulsalam Korede</p>
@@ -129,7 +152,7 @@ export function SiteShell({ current, onNavigate, title, description, path, struc
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-2 text-sm">
             {[{ page: 'home' as Page, label: 'Home' }, ...navItems, { page: 'contact' as Page, label: 'Contact' }].map((item) => (
-              <a key={item.page} href={pagePaths[item.page]} onClick={go(item.page)} className="text-fg-muted hover:text-fg">
+              <a key={item.page} href={pagePaths[item.page]} onClick={go(item.page)} className="inline-flex min-h-11 items-center text-fg-muted hover:text-fg">
                 {item.label}
               </a>
             ))}
